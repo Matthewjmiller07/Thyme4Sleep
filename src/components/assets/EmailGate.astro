@@ -21,6 +21,7 @@ const { source, title, blurb, button = 'Unlock it free →' } = Astro.props;
           <input type="hidden" name="resource" value={source} />
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
           <input name="name" placeholder="First name" autocomplete="given-name" required style="flex:1 1 160px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font:inherit;" />
+          <input name="lastName" placeholder="Last name (optional)" autocomplete="family-name" style="flex:1 1 160px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font:inherit;" />
           <input name="email" type="email" placeholder="Email address" autocomplete="email" required style="flex:2 1 220px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font:inherit;" />
           <button class="btn btn-dark" type="submit" style="flex:1 1 100%;">{button}</button>
         </form>
@@ -50,7 +51,7 @@ const { source, title, blurb, button = 'Unlock it free →' } = Astro.props;
         var fd = new FormData(form);
         var sends = [
           fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ email: fd.get('email'), name: fd.get('name'), source: gate.dataset.source, botcheck: fd.get('botcheck') }) }),
+            body: JSON.stringify({ email: fd.get('email'), name: fd.get('name'), lastName: fd.get('lastName'), source: gate.dataset.source, botcheck: fd.get('botcheck') }) }),
           fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd }),
         ].map(function (p) { return p.catch(function () {}); });
         Promise.race([Promise.all(sends), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {

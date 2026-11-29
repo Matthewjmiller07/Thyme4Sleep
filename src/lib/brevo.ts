@@ -43,10 +43,11 @@ export async function upsertContact(email: string, attributes: Record<string, st
   const clean = Object.fromEntries(Object.entries(attributes).filter(([, v]) => v));
   try {
     let res = await post({ email, attributes: clean, listIds, updateEnabled: true });
-    if (!res.ok && res.status === 400 && Object.keys(clean).some((k) => k !== 'FIRSTNAME')) {
+    const builtIn = Object.fromEntries(Object.entries(clean).filter(([k]) => k === 'FIRSTNAME' || k === 'LASTNAME'));
+    if (!res.ok && res.status === 400 && Object.keys(clean).length > Object.keys(builtIn).length) {
       // Usually a custom attribute that hasn't been created in Brevo yet: keep the contact anyway.
       console.warn('[Brevo] retrying without custom attributes:', await res.text());
-      res = await post({ email, attributes: clean.FIRSTNAME ? { FIRSTNAME: clean.FIRSTNAME } : {}, listIds, updateEnabled: true });
+      res = await post({ email, attributes: builtIn, listIds, updateEnabled: true });
     }
     if (!res.ok) console.error('[Brevo] contact upsert failed:', res.status, await res.text());
     return res.ok;

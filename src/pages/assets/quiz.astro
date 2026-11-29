@@ -86,6 +86,7 @@ const questions = [
             <input type="hidden" name="answers" id="lead-answers" value="" />
             <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
             <input name="name" placeholder="First name" autocomplete="given-name" required style="flex:1 1 160px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font:inherit;" />
+            <input name="lastName" placeholder="Last name (optional)" autocomplete="family-name" style="flex:1 1 160px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font:inherit;" />
             <input name="email" type="email" placeholder="Email address" autocomplete="email" required style="flex:2 1 220px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font:inherit;" />
             <button class="btn btn-dark" type="submit" id="lead-btn" style="flex:1 1 100%;">Show my result →</button>
           </form>
@@ -202,7 +203,7 @@ const questions = [
         if (unlocked) {
           // Already signed up from another resource: just save their Snapshot result to Brevo.
           fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ email: lead.email, name: lead.name, source: 'snapshot', snapshot: key }) }).catch(function () {});
+            body: JSON.stringify({ email: lead.email, name: lead.name, lastName: lead.lastName, source: 'snapshot', snapshot: key }) }).catch(function () {});
           reveal();
         } else { gate.hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' }); }
         if (window.gtag) gtag('event', 'quiz_complete', { quiz: 'sleep_snapshot', result: key });
@@ -239,13 +240,13 @@ const questions = [
         // The result is shown once both have been tried, so a slow or failed request never blocks it.
         var sends = [
           fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ email: fd.get('email'), name: fd.get('name'), source: 'snapshot', snapshot: resultKey, botcheck: fd.get('botcheck') }) }),
+            body: JSON.stringify({ email: fd.get('email'), name: fd.get('name'), lastName: fd.get('lastName'), source: 'snapshot', snapshot: resultKey, botcheck: fd.get('botcheck') }) }),
           fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd }),
         ].map(function (p) { return p.catch(function () {}); });
         var timeout = new Promise(function (r) { setTimeout(r, 4000); });
         Promise.race([Promise.all(sends), timeout]).then(function () {
           unlocked = true;
-          lead = { email: fd.get('email'), name: fd.get('name') };
+          lead = { email: fd.get('email'), name: fd.get('name'), lastName: fd.get('lastName') };
           try { localStorage.setItem(LEAD_KEY, JSON.stringify(lead)); } catch (err) {}
           btn.disabled = false; btn.textContent = 'Show my result →';
           if (window.gtag) gtag('event', 'generate_lead', { source: 'sleep_snapshot' });
