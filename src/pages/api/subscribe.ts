@@ -16,11 +16,15 @@ export const POST: APIRoute = async ({ request }) => {
   const email = String(data.email || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json({ ok: false, error: 'Invalid email' }, 400);
 
+  const [first = '', ...others] = String(data.name || '').trim().split(/\s+/);
+  const rest = others.join(' ');
   const snapshot = String(data.snapshot || '');
   const source = SOURCES.includes(String(data.source)) ? String(data.source) : 'gentle-reset';
   const attributes: Record<string, string> = {
-    // Emails open "Hi {first name}", so keep only the first word if someone types a full name.
-    FIRSTNAME: String(data.name || '').trim().split(/\s+/)[0].slice(0, 40),
+    // Emails open "Hi {first name}". If someone types a full name in the first-name box,
+    // keep the first word there and use the rest as the last name (unless they gave one).
+    FIRSTNAME: first.slice(0, 40),
+    LASTNAME: (String(data.lastName || '').trim() || rest).slice(0, 60),
     LEAD_SOURCE: source,
   };
   if (SNAPSHOT_LABELS[snapshot]) {

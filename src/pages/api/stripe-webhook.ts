@@ -70,7 +70,8 @@ async function handleEvent(event: Stripe.Event) {
       // earlier purchase's link is kept.
       const link = `${SITE}/access?s=${session.id}`;
       await upsertContact(buyer.toLowerCase(), {
-        FIRSTNAME: (session.customer_details?.name || '').split(' ')[0],
+        FIRSTNAME: (session.customer_details?.name || '').trim().split(/\s+/)[0] || '',
+        LASTNAME: (session.customer_details?.name || '').trim().split(/\s+/).slice(1).join(' '),
         LAST_PURCHASE: packageId || '',
         RESET_LINK: packageId && RESET_PACKAGES.includes(packageId) ? link : '',
         CALM_LINK: packageId && CALM_NIGHTS_PACKAGES.includes(packageId) ? link : '',

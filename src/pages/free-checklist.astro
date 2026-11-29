@@ -28,7 +28,7 @@ const pageDescription = 'Download your free Gentle Sleep Reset guide - restore r
           fetch('/api/subscribe', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ email: formData.get('email'), name: formData.get('name'), source: 'gentle-reset', botcheck: formData.get('botcheck') }),
+            body: JSON.stringify({ email: formData.get('email'), name: formData.get('name'), lastName: formData.get('lastName'), source: 'gentle-reset', botcheck: formData.get('botcheck') }),
           }).catch(() => {});
           try { localStorage.setItem('t4s_lead', JSON.stringify({ email: formData.get('email'), name: formData.get('name') })); } catch {}
           
@@ -196,6 +196,18 @@ const pageDescription = 'Download your free Gentle Sleep Reset guide - restore r
               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brandSage focus:border-transparent transition-all"
               placeholder="Jane"
               autocomplete="given-name"
+            />
+          </div>
+
+          <div>
+            <label for="lastName" class="block text-sm font-medium text-brandChar mb-2">Last Name <span class="text-gray-500 font-normal">(optional)</span></label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brandSage focus:border-transparent transition-all"
+              placeholder="Smith"
+              autocomplete="family-name"
             />
           </div>
 
