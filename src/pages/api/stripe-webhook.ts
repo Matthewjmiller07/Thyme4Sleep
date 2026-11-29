@@ -1,6 +1,10 @@
 import type { APIRoute } from 'astro';
 import Stripe from 'stripe';
 import { upsertContact, listForPackage, type BrevoList } from '../../lib/brevo';
+import { CALM_NIGHTS_PACKAGES } from '../../lib/calmNights';
+import { RESET_PACKAGES } from '../../lib/resetToRest';
+
+const SITE = 'https://thyme4sleep.com';
 
 export const prerender = false;
 
@@ -27,7 +31,13 @@ export const POST: APIRoute = async ({ request }) => {
     const webhookSecret = (import.meta as any).env.STRIPE_WEBHOOK_SECRET || process.env.STRIPE_WEBHOOK_SECRET;
     
     if (!webhookSecret) {
-      console.warn('[Stripe Webhook] STRIPE_WEBHOOK_SECRET not set - skipping signature verification');
+      // On the live site, never trust an unsigned event: anyone could post a fake purchase.
+      // Stripe retries failed deliveries for up to 3 days, so nothing is lost once the secret is set.
+      if (import.meta.env.PROD) {
+        console.error('[Stripe Webhook] STRIPE_WEBHOOK_SECRET is not set: refusing unverified event');
+        return new Response('Webhook signing secret not configured', { status: 500 });
+      }
+      console.warn('[Stripe Webhook] STRIPE_WEBHOOK_SECRET not set - skipping signature verification (dev only)');
       // For development, parse the event without verification
       const event = JSON.parse(body);
       await handleEvent(event);
@@ -55,9 +65,15 @@ async function handleEvent(event: Stripe.Event) {
     const list = listForPackage(packageId);
     if (buyer && list) {
       const lists: BrevoList[] = packageId === 'calm-nights-bundle' ? ['calm', 'reset'] : [list];
+      // Personal access links for the purchase emails: they open the product on any device
+      // (see src/pages/access.astro). Only the links this purchase includes are set, so an
+      // earlier purchase's link is kept.
+      const link = `${SITE}/access?s=${session.id}`;
       await upsertContact(buyer.toLowerCase(), {
         FIRSTNAME: (session.customer_details?.name || '').split(' ')[0],
         LAST_PURCHASE: packageId || '',
+        RESET_LINK: packageId && RESET_PACKAGES.includes(packageId) ? link : '',
+        CALM_LINK: packageId && CALM_NIGHTS_PACKAGES.includes(packageId) ? link : '',
       }, lists);
     }
     
