@@ -19,7 +19,8 @@ export const POST: APIRoute = async ({ request }) => {
   const snapshot = String(data.snapshot || '');
   const source = SOURCES.includes(String(data.source)) ? String(data.source) : 'gentle-reset';
   const attributes: Record<string, string> = {
-    FIRSTNAME: String(data.name || '').trim().slice(0, 60),
+    // Emails open "Hi {first name}", so keep only the first word if someone types a full name.
+    FIRSTNAME: String(data.name || '').trim().split(/\s+/)[0].slice(0, 40),
     LEAD_SOURCE: source,
   };
   if (SNAPSHOT_LABELS[snapshot]) {
