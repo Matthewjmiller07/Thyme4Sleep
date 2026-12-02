@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/LayoutNoConsent.astro';
 import { localPricing } from '../lib/currency';
+import CurrencyNote from '../components/CurrencyNote.astro';
 export const prerender = false;
 
 // Same currency as the pricing page (visitor's country, or the currency they picked)
@@ -206,6 +207,7 @@ const pageDescription = `Get the complete Reset to Rest guide with video walkthr
           </button>
 
           <p class="text-sm text-white/70 mt-6">Secure payment via Stripe • 100% satisfaction guaranteed</p>
+          <CurrencyNote currency={currency} align="center" class="text-white" />
         </div>
       </div>
 

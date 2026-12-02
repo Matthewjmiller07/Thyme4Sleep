@@ -1,9 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { localPricing } from '../../lib/currency';
+import CurrencyNote from '../../components/CurrencyNote.astro';
 export const prerender = false;
 
-// Prices in the visitor's currency at the day's exchange rate; checkout charges the same
+// Prices in the visitor's currency (fixed prices set by Georgia); checkout charges the same
 const { currency, P } = await localPricing(Astro);
 
 const pageTitle = 'SEN Sleep Support - Thyme4Sleep';
@@ -146,6 +147,8 @@ const pageDescription = 'Specialized sleep support for children with special edu
               </div>
             </div>
           </div>
+
+          <CurrencyNote currency={currency} class="text-brandMint" />
 
           <div class="mt-8 text-brandMint flex items-center">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 mr-2">

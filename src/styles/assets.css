@@ -1,3 +1,11 @@
+/* The site's fonts have no shekel sign (₪), so browsers substitute whatever they find, which can
+   look odd. This face covers only U+20AA and borrows it from a common system font. */
+@font-face {
+  font-family: 'T4S Shekel';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Segoe UI'), local('Roboto'), local('Noto Sans'), local('DejaVu Sans');
+  unicode-range: U+20AA;
+}
+
 /* Thyme4Sleep asset library – standalone design system (unlinked /assets pages) */
 :root {
   --cream: #F3EAE3;
@@ -12,8 +20,8 @@
   --mint: #BCC8B9;
   --mint-soft: #E3E9E1;
   --line: #E6DAD0;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Montserrat', system-ui, sans-serif;
+  --serif: 'T4S Shekel', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'T4S Shekel', 'Montserrat', system-ui, sans-serif;
   --script: 'Arima Koshi', 'Cormorant Garamond', serif;
   --radius: 22px;
   --shadow: 0 18px 50px -24px rgba(63, 59, 56, .35);

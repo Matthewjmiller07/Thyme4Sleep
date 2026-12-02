@@ -42,8 +42,8 @@ export default {
       },
       fontFamily: {
         logo: ['"Arima Koshi"', 'cursive'],
-        body: ['"Cormorant Garamond"', 'serif'], // Light variant of Cormorant Garamond
-        sans: ['Montserrat', 'sans-serif'],
+        body: ['"T4S Shekel"', '"Cormorant Garamond"', 'serif'], // Light variant of Cormorant Garamond
+        sans: ['"T4S Shekel"', 'Montserrat', 'sans-serif'],
       },
     },
   },

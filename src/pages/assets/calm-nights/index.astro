@@ -3,7 +3,8 @@ import Layout from '../../../layouts/AssetsLayout.astro';
 import Leaf from '../../../components/assets/Leaf.astro';
 import { PATHWAY, INCLUDED, NOT_INCLUDED, COMPARE, SUPPORT_SIGNALS, COACHING_URL } from '../../../data/calmNights';
 import { localPricing } from '../../../lib/currency';
-// Rendered per visit so prices show in the visitor's currency (day's exchange rate, rounded up)
+import CurrencyNote from '../../../components/CurrencyNote.astro';
+// Rendered per visit so prices show in the visitor's currency (fixed prices set by Georgia)
 export const prerender = false;
 const { currency, P } = await localPricing(Astro);
 
@@ -45,6 +46,7 @@ const faqs = [
           <a class="btn btn-ghost" href="#compare">Is this the right option for us?</a>
         </div>
         <p class="small muted" style="margin-top:12px;">Secure checkout with Stripe · Instant access · General guidance, not a personalized plan</p>
+        <CurrencyNote currency={currency} id="currency-note-top" />
       </div>
       <div class="photo"><img src="/assets/img/mother-hold.webp" alt="A parent holding their sleepy child close" loading="eager" /></div>
     </div>
@@ -153,6 +155,7 @@ const faqs = [
         </div>
       </div>
       <p class="center small muted" style="margin-top:20px;">Want a plan written for your child, including naps and schedule? <a href={COACHING_URL}>1:1 coaching starts at {P('starter-1')}</a>.</p>
+      <CurrencyNote currency={currency} align="center" />
     </div>
   </section>
 

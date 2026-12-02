@@ -1,0 +1,22 @@
+---
+// A small "Prices in ₪ · Change currency: $ £ €" line for pages that show prices.
+// The site guesses the currency from the visitor's country; this lets anyone whose guess is wrong
+// (a VPN, travel, living abroad) pick another one. The choice is remembered in a cookie
+// (see src/lib/currency.ts), and other parts of the address (e.g. ?from=calm-nights) are kept.
+import { CURRENCIES, CURRENCY_INFO, type Currency } from '../data/prices';
+
+interface Props { currency: Currency; id?: string; align?: 'left' | 'center'; class?: string }
+const { currency, id = 'currency-note', align = 'left', class: className = '' } = Astro.props;
+
+const hrefFor = (c: Currency) => {
+  const params = new URLSearchParams(Astro.url.search);
+  params.set('currency', c);
+  return `?${params.toString()}#${id}`;
+};
+---
+<p id={id} class={`currency-note ${className}`} style={`font-size:.85rem;opacity:.8;margin:12px 0 0;text-align:${align};`}>
+  Prices in {CURRENCY_INFO[currency].symbol} · Change currency:
+  {CURRENCIES.filter((c) => c !== currency).map((c) => (
+    <a href={hrefFor(c)} rel="nofollow" title={`Show prices in ${CURRENCY_INFO[c].label}`} aria-label={`Show prices in ${CURRENCY_INFO[c].label}`} style="color:inherit;text-decoration:underline;margin-left:6px;">{CURRENCY_INFO[c].symbol}</a>
+  ))}
+</p>
