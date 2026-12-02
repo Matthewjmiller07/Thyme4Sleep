@@ -22,7 +22,7 @@ export const CAROUSEL_RESET = [
 // Relaunch series after maternity leave: posts 2–4, following the Gentle Sleep Reset carousel.
 // Images: a name means /assets/img/<name>.webp; a path with a folder is used as-is under /assets/img/.
 export const CAROUSEL_BACK = [
-  { kind: 'cover', title: 'I’m back,', accent: 'and so glad you’re here.', sub: 'After maternity leave', img: 'reset-to-rest/yawn.jpg' },
+  { kind: 'cover-photo', title: 'I’m back,', accent: 'and so glad you’re here.', sub: 'After maternity leave', img: 'reset-to-rest/yawn.jpg' },
   { kind: 'point', n: '01', title: 'Free, whenever you need it', body: 'The Gentle Sleep Reset guide and my 2‑minute Sleep Snapshot quiz. A calm place to start after a rough patch.' },
   { kind: 'point', n: '02', title: 'Do it yourself, gently', body: 'From Reset to Rest, for fewer night wakings once sleep feels steady. The Calm Nights Method, for changing how your child falls asleep.' },
   { kind: 'point', n: '03', title: 'Want me beside you?', body: 'My 1:1 spots reopen in the next few weeks, and my waiting list hears first. Until then, book a free 15-minute sleep assessment call.' },
@@ -31,7 +31,7 @@ export const CAROUSEL_BACK = [
 
 export const CAROUSEL_REST = [
   // Follows the four steps of the published From Reset to Rest guide
-  { kind: 'cover', title: 'Calmer bedtimes,', accent: 'but still waking?', sub: 'From Reset to Rest', img: 'reset-to-rest/teddy.jpg' },
+  { kind: 'cover-type', title: 'Calmer bedtimes,', accent: 'but still waking?', sub: 'From Reset to Rest', img: 'reset-to-rest/teddy.jpg' },
   { kind: 'point', n: '01', title: 'Confirm readiness', body: 'Reducing wake-ups works best once nights feel steady. Check your little one is ready before you change anything.' },
   { kind: 'point', n: '02', title: 'Identify the driver', body: 'A habit loop, a timing imbalance, or needing one specific support to get back to sleep. Each one needs a different step.' },
   { kind: 'point', n: '03', title: 'Choose your anchor', body: 'One calm, consistent overnight response, held for three nights. Predictable is what feels safe.' },
@@ -41,12 +41,12 @@ export const CAROUSEL_REST = [
 
 export const CAROUSEL_CALM = [
   // Matches the Calm Nights sales page and the 27-page Guide & Workbook
-  { kind: 'cover', title: 'The Calm Nights', accent: 'Method', sub: 'A self-guided 14-night program', img: 'lamp-sleep' },
+  { kind: 'cover-card', title: 'The Calm Nights', accent: 'Method', sub: 'A self-guided 14-night program', img: 'toddler-bed' },
   { kind: 'point', n: '01', title: 'Is it for you?', body: 'Your child is healthy, 6 months to around 4, and needs a feed, rocking or you beside them to fall asleep.' },
   { kind: 'point', n: '02', title: 'Two gentle starting points', body: 'Stay Close, or Step Out & Check. You choose the one that fits your child, and you.' },
   { kind: 'point', n: '03', title: '14 nights, with checkpoints', body: 'Check-ins at nights 4, 7 and 14 tell you whether to keep going, adjust, or get personalized support.' },
   { kind: 'point', n: '04', title: 'A 27-page Guide & Workbook', body: 'Scripts, trackers and a hard-night plan to keep by the bed, whether you share nights or do this on your own.' },
-  { kind: 'cta', title: 'No cry-it-out.', body: 'You stay present the whole way. Link in bio.', img: 'toddler-bed' },
+  { kind: 'cta', title: 'No cry-it-out.', body: 'You stay present the whole way. Link in bio.', img: 'mother-hold' },
 ];
 
 // Per-slide captions for the relaunch carousels (Facebook per-photo captions, LinkedIn, or Reel on-screen text).

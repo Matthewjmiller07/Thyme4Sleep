@@ -64,6 +64,33 @@ const imgUrl = (img: string) => (img.includes('/') ? `/assets/img/${img}` : `/as
           </div>
           <div style="position:absolute;right:60px;top:60px;background:#3F3B38;color:#F3EAE3;font-size:22px;letter-spacing:.2em;padding:14px 26px;border-radius:99px;font-weight:600;">SWIPE →</div>
         </>)}
+        {s.kind === 'cover-photo' && (<>
+          <div class="ph" style={`background-image:url(${imgUrl(s.img)});background-position:center 35%;`}></div>
+          <div class="ph" style="background:rgba(251,247,243,.64);"></div>
+          <div style="position:absolute;left:80px;right:80px;top:430px;text-align:center;">
+            <span class="eb" style="color:#6E7569;">{s.sub}</span>
+            <h2 style="font-size:150px;line-height:1;margin-top:28px;font-weight:300;color:#6B625C;">{s.title}<br /><em style="color:#897E77;font-size:104px;">{s.accent}</em></h2>
+          </div>
+          <div style="position:absolute;right:60px;top:60px;background:#3F3B38;color:#F3EAE3;font-size:22px;letter-spacing:.2em;padding:14px 26px;border-radius:99px;font-weight:600;">SWIPE →</div>
+        </>)}
+        {s.kind === 'cover-type' && (<>
+          <div style="position:absolute;right:-120px;top:-120px;width:620px;height:620px;border-radius:50%;background:#F1D4AE;"></div>
+          <div class="ph" style={`left:auto;bottom:auto;right:70px;top:150px;width:420px;height:420px;border-radius:50%;background-image:url(${imgUrl(s.img)});box-shadow:0 30px 60px -30px rgba(63,59,56,.6);`}></div>
+          <div style="position:absolute;left:90px;right:90px;top:600px;">
+            <span class="eb" style="color:#6E7569;">{s.sub}</span>
+            <h2 style="font-size:136px;line-height:.96;margin-top:26px;">{s.title}<br /><em style="color:#897E77;">{s.accent}</em></h2>
+          </div>
+          <div style="position:absolute;left:90px;top:120px;background:#3F3B38;color:#F3EAE3;font-size:22px;letter-spacing:.2em;padding:14px 26px;border-radius:99px;font-weight:600;">SWIPE →</div>
+        </>)}
+        {s.kind === 'cover-card' && (<>
+          <div class="ph" style={`background-image:url(${imgUrl(s.img)});`}></div>
+          <div class="ph" style="background:rgba(251,247,243,.28);"></div>
+          <div style="position:absolute;left:70px;right:70px;bottom:130px;background:#F1D4AE;border-radius:40px;padding:60px 64px 64px;">
+            <span class="eb" style="color:#6E7569;">{s.sub}</span>
+            <h2 style="font-size:112px;line-height:1;margin-top:22px;">{s.title} <em style="color:#897E77;">{s.accent}</em></h2>
+          </div>
+          <div style="position:absolute;right:60px;top:60px;background:#3F3B38;color:#F3EAE3;font-size:22px;letter-spacing:.2em;padding:14px 26px;border-radius:99px;font-weight:600;">SWIPE →</div>
+        </>)}
         {s.kind === 'point' && (<>
           <div style="position:absolute;left:90px;top:120px;font-family:var(--serif);font-size:260px;line-height:1;color:#F1D4AE;">{s.n}</div>
           <div style="position:absolute;left:90px;right:110px;top:470px;">
@@ -80,9 +107,9 @@ const imgUrl = (img: string) => (img.includes('/') ? `/assets/img/${img}` : `/as
             <p style="font-size:40px;margin:36px 0 0;color:#F1D4AE;">{s.body}</p>
           </div>
         </>)}
-        <img class="logo" src="/images/logos/latestlogo.png" alt="Thyme4Sleep" style={s.kind === 'cta' ? 'right:70px;top:60px;height:165px;filter:brightness(0) invert(1);opacity:.95;' : s.kind === 'cover' ? 'right:70px;bottom:150px;height:150px;padding:20px 30px;box-sizing:content-box;background:rgba(251,247,243,.94);border-radius:26px;' : 'right:70px;top:60px;height:170px;'} />
-        <div class="dots">{slides.map((_, k) => <span class={k === i ? 'on' : ''} style={s.kind === 'cta' ? 'background:rgba(243,234,227,.4)' : ''}></span>)}</div>
-        <div class="handle" style={`right:90px;bottom:52px;color:${s.kind === 'cta' ? '#F3EAE3' : '#897E77'};`}>@thyme4sleep</div>
+        <img class="logo" src="/images/logos/latestlogo.png" alt="Thyme4Sleep" style={s.kind === 'cover-photo' ? 'left:50%;transform:translateX(-50%);bottom:130px;height:150px;' : s.kind === 'cta' ? 'right:70px;top:60px;height:165px;filter:brightness(0) invert(1);opacity:.95;' : s.kind === 'cover-card' ? 'left:70px;top:60px;height:150px;padding:20px 30px;box-sizing:content-box;background:rgba(251,247,243,.94);border-radius:26px;' : s.kind === 'cover-type' ? 'left:90px;bottom:110px;height:120px;' : s.kind === 'cover' ? 'right:70px;bottom:150px;height:150px;padding:20px 30px;box-sizing:content-box;background:rgba(251,247,243,.94);border-radius:26px;' : 'right:70px;top:60px;height:170px;'} />
+        <div class="dots">{slides.map((_, k) => <span class={k === i ? 'on' : ''} style={s.kind === 'cta' || s.kind === 'cover-card' ? 'background:rgba(243,234,227,.55)' : ''}></span>)}</div>
+        <div class="handle" style={`right:90px;bottom:52px;color:${s.kind === 'cta' || s.kind === 'cover-card' ? '#F3EAE3' : '#897E77'};`}>@thyme4sleep</div>
       </div>
     )))}
 
