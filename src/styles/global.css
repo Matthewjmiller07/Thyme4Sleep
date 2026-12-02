@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Arima+Koshi:wght@300;400&family=Cormorant+Garamond:wght@300;400&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* The site's fonts have no shekel sign (₪), so browsers substitute whatever they find, which can
+   look odd. This face covers only U+20AA and borrows it from a common system font. */
+@font-face {
+  font-family: 'T4S Shekel';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Segoe UI'), local('Roboto'), local('Noto Sans'), local('DejaVu Sans');
+  unicode-range: U+20AA;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

@@ -6,8 +6,9 @@
 import Layout from '../../../layouts/AssetsLayout.astro';
 import { CHECKPOINTS, SUPPORT_SIGNALS, SPECIALISED_URL, ONE_TO_ONE_OPEN, FREE_CALL_URL, WAITLIST_URL } from '../../../data/calmNights';
 import { localPricing } from '../../../lib/currency';
+import CurrencyNote from '../../../components/CurrencyNote.astro';
 export const prerender = false;
-const { P } = await localPricing(Astro);
+const { currency, P } = await localPricing(Astro);
 
 const night = Number(Astro.url.searchParams.get('n')) || 0;
 const status = ['on-track', 'adjust', 'support', 'guidance'].includes(Astro.url.searchParams.get('s') || '') ? Astro.url.searchParams.get('s')! : 'on-track';
@@ -77,6 +78,7 @@ const showCoaching = status === 'support' || status === 'guidance';
             <a class="btn btn-ghost btn-sm" href={SPECIALISED_URL}>See Specialized Support</a>
           </div>
         </div>
+        <CurrencyNote currency={currency} />
         <div class="note" style="margin-top:28px;"><p><strong>You won’t start from scratch.</strong> When you book, mention Calm Nights and share your tracker and checkpoint page. Georgia will see what you’ve already tried and build from there. Not sure which package? <a href={FREE_CALL_URL} target="_blank" rel="noopener">Book a free 15-minute assessment call</a>, or <a href="mailto:georgia@thyme4sleep.com?subject=Calm%20Nights%20%E2%80%94%20which%20package%3F">email Georgia</a> with a line about where you’re stuck.</p></div>
         <p class="small muted">Common reasons families move to 1:1: {[...SUPPORT_SIGNALS.before, ...SUPPORT_SIGNALS.during].join(' · ')}.</p>
         <p class="small muted">If anything about your child’s health worries you, speak to your child’s doctor first.</p>
