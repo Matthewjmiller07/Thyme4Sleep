@@ -41,7 +41,7 @@ export const CAROUSEL_REST = [
 
 export const CAROUSEL_CALM = [
   // Matches the Calm Nights sales page and the Guide & Workbook
-  { kind: 'cover-card', title: 'The Calm Nights', accent: 'Method', sub: 'A self-guided 14-night program', img: 'toddler-bed' },
+  { kind: 'cover-card', title: 'The Calm Nights', accent: 'Method', sub: 'A self-guided 14-night program', img: 'toddler-sleep' },
   { kind: 'point', n: '01', title: 'Is it for you?', body: 'Your child is healthy, 6 months to around 4, and needs a feed, rocking or you beside them to fall asleep.' },
   { kind: 'point', n: '02', title: 'Two gentle starting points', body: 'Stay Close, or Step Out & Check. You choose the one that fits your child, and you.' },
   { kind: 'point', n: '03', title: '14 nights, with checkpoints', body: 'Check-ins at nights 4, 7 and 14 tell you whether to keep going, adjust, or get personalized support.' },
