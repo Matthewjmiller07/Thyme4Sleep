@@ -31,7 +31,7 @@ export const CAROUSEL_BACK = [
 
 export const CAROUSEL_REST = [
   // Follows the four steps of the published From Reset to Rest guide
-  { kind: 'cover-type', title: 'Calmer bedtimes,', accent: 'but still waking?', sub: 'From Reset to Rest', img: 'reset-to-rest/teddy.jpg' },
+  { kind: 'cover-type', title: 'Calmer bedtimes,', accent: 'but still waking?', sub: 'A gentle next step', img: 'reset-to-rest/teddy.jpg', tag: 'From Reset to Rest · from $37' },
   { kind: 'point', n: '01', title: 'Confirm readiness', body: 'Reducing wake-ups works best once nights feel steady. Check your little one is ready before you change anything.' },
   { kind: 'point', n: '02', title: 'Identify the driver', body: 'A habit loop, a timing imbalance, or needing one specific support to get back to sleep. Each one needs a different step.' },
   { kind: 'point', n: '03', title: 'Choose your anchor', body: 'One calm, consistent overnight response, held for three nights. Predictable is what feels safe.' },
