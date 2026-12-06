@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { POST as createCheckoutSession } from '../api/create-checkout-session';
 import { resolveCurrency } from '../../lib/currency';
+import { ONE_TO_ONE_OPEN } from '../../data/calmNights';
+import { createHash } from 'node:crypto';
 
 // Shareable "buy now" links, e.g. https://thyme4sleep.com/checkout/standard-1
 // Each visit creates a fresh Stripe Checkout session (Stripe's own checkout URLs expire after
@@ -8,6 +10,20 @@ import { resolveCurrency } from '../../lib/currency';
 // thank-you page and the Brevo webhook all work exactly as for the buttons on the site.
 //   ?currency=gbp   force a currency (otherwise the visitor's remembered choice or country)
 //   ?addon=support-1w   add extra support weeks (Standard and Specialized only)
+//
+// While 1:1 is closed (ONE_TO_ONE_OPEN = false), the 1:1 packages need a private invite:
+//   /checkout/standard-1?invite=<code>
+// Only a SHA-256 fingerprint of each code is stored here (this repository is public); the code
+// itself is shared privately with the client. To retire a code, delete its line.
+const ONE_TO_ONE = /^(starter|standard|specialized)(-\d)?$/;
+const INVITES: Record<string, { packages: string[]; note: string }> = {
+  'd3b41bcddcb2ce373679e1076f8807432d74cfe749eb161f64a587e5f74983d8': { packages: ['standard-1', 'standard-2'], note: 'One-off Standard client, December 2026' },
+};
+const inviteAllows = (code: string | null, packageId: string) => {
+  if (!code) return false;
+  const entry = INVITES[createHash('sha256').update(code).digest('hex')];
+  return Boolean(entry && entry.packages.includes(packageId));
+};
 export const prerender = false;
 
 // Link previews (WhatsApp, iMessage, Facebook, Slack…) fetch the URL too; give them a simple
@@ -32,6 +48,10 @@ export const GET: APIRoute = async (ctx) => {
   const packageId = String(params.packageId || '');
   const name = NAMES[packageId];
   if (!name) return page('Link not found', 'Please check the link, or visit <a href="/pricing">thyme4sleep.com/pricing</a>.', 404);
+
+  if (ONE_TO_ONE.test(packageId) && !ONE_TO_ONE_OPEN && !inviteAllows(url.searchParams.get('invite'), packageId)) {
+    return page('1:1 coaching is by invitation for now', 'Georgia’s 1:1 spots reopen very soon, and the waiting list hears first. <a href="mailto:georgia@thyme4sleep.com?subject=1%3A1%20waiting%20list">Join the waiting list</a>, or <a href="https://thyme4sleep.neetocal.com/free-15-minute-assessment-call">book a free 15-minute call</a>.', 403);
+  }
 
   if (PREVIEW_BOT.test(request.headers.get('user-agent') || '')) {
     return page(`Book ${name} | Thyme4Sleep`, 'Secure checkout with Stripe.');
