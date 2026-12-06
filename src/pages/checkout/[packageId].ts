@@ -69,7 +69,9 @@ export const GET: APIRoute = async (ctx) => {
     request: new Request(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ packageId, currency, addOnId }) }),
   } as any);
   const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-  if (res.ok && data.url) return Response.redirect(data.url, 303);
+  // A plain Response (not Response.redirect, whose headers are immutable): Netlify adds headers
+  // such as the remembered-currency cookie after this returns.
+  if (res.ok && data.url) return new Response(null, { status: 303, headers: { Location: data.url, 'cache-control': 'no-store' } });
 
   console.error('[checkout link]', packageId, data.error);
   return page('Something went wrong', 'We couldn’t open the secure checkout just now. Please try again in a moment, or email <a href="mailto:georgia@thyme4sleep.com">georgia@thyme4sleep.com</a>.', 502);
