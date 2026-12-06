@@ -59,8 +59,13 @@ export const GET: APIRoute = async (ctx) => {
 
   const { currency } = resolveCurrency(ctx as any);
   const addOnId = url.searchParams.get('addon') || undefined;
+  // Pass the fields the checkout endpoint reads explicitly: spreading the context object would drop
+  // properties Astro defines as getters (such as url) in production.
   const res = await createCheckoutSession({
-    ...ctx,
+    url,
+    params,
+    cookies: ctx.cookies,
+    locals: ctx.locals,
     request: new Request(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ packageId, currency, addOnId }) }),
   } as any);
   const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
