@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto';
 // itself is shared privately with the client. To retire a code, delete its line.
 const ONE_TO_ONE = /^(starter|standard|specialized)(-\d)?$/;
 const INVITES: Record<string, { packages: string[]; note: string }> = {
-  'd3b41bcddcb2ce373679e1076f8807432d74cfe749eb161f64a587e5f74983d8': { packages: ['standard-1', 'standard-2'], note: 'One-off Standard client, December 2026' },
+  // (December 2026 one-off Standard client: paid, code retired)
 };
 const inviteAllows = (code: string | null, packageId: string) => {
   if (!code) return false;
