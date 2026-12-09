@@ -44,8 +44,8 @@ Entry: contact is added to the list "Calm Nights buyers" (#5).
 The check-in emails have answer buttons. Their links contain "s=support", "s=guidance", "s=adjust" or "s=on-track". Where a step says "clicked", use Brevo's condition for clicking a specific link in that email.
 
 1. Send "3 Calm Nights · 0 · Purchase · Instantly"
-2. Wait 1 day. If the contact clicked the link containing "s=support" OR "s=guidance" in that email, add them to list "Personalized support" (#7). If they clicked "s=support", end this workflow; otherwise continue.
-3. Wait 1 day. Send "3 Calm Nights · 1 · Purchase + 2 days"
+2. (No step here: the welcome email has no answer buttons.)
+3. Wait 2 days. Send "3 Calm Nights · 1 · Purchase + 2 days"
 4. Wait 4 days. Send "3 Calm Nights · 2 · Night 4"
 5. Wait 1 day. If the contact clicked "s=support" or "s=guidance" in the Night 4 email, add them to list #7 (but keep going in this workflow).
 6. Wait 2 days. Send "3 Calm Nights · 3 · Night 7"
