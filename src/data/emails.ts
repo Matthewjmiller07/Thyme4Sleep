@@ -20,6 +20,7 @@ export { FREE_CALL_URL, WAITLIST_URL };
 export interface Email { day: string; subject: string; preview: string; body: string; cta: string; buttons?: [string, string][]; rule?: string }
 
 const SITE = 'https://thyme4sleep.com';
+const GOOGLE_REVIEW_URL = 'https://share.google/AyJKrBGtu0LqxkjcU';
 export const CHECK = `${SITE}/assets/calm-nights/check-in`;
 const TROUBLESHOOTING_URL = `${SITE}/pricing?from=email#troubleshooting`;
 
@@ -70,9 +71,9 @@ export const ascend: Email[] = [
     body: `Hi {first_name},\n\nOne week in! Reset to Rest works on the night: reducing one support, gently, a step at a time.\n\nBut for some children the wake-ups are really about bedtime. If your little one still needs a feed, rocking or you beside them to fall asleep, they'll often look for that same help at every wake-up, and reducing it overnight only goes so far.\n\nThat's what the Calm Nights Method is for: a structured, self-guided 14-night program that changes how your child falls asleep, then applies the same calm response overnight and in the early morning. It's a general framework rather than a plan written for your child, with checkpoints that tell you when personalized support would serve you better.\n\nIf your bedtime is already calm, stick with Reset to Rest. You don't need both.\n\nGeorgia`,
     cta: 'See if Calm Nights fits — from $97',
     rule: 'Skip for anyone who has already bought Calm Nights or the bundle.' },
-  { day: 'Purchase + 12 days', subject: 'How are nights looking?', preview: 'Hit reply and tell me. I’d love to know.',
-    body: `Hi {first_name},\n\nI'd love to hear how things are going. Hit reply and tell me one win and one thing that still feels hard.\n\nIf you've had a breakthrough, would you share a sentence I could use as a review? It helps other exhausted parents find gentle support. (And if a friend could use help, my referral program gives you both $100 off your next service, or the same in your currency.)\n\nGeorgia`,
-    cta: 'Reply to Georgia' },
+  { day: 'Purchase + 12 days', subject: 'How are nights looking?', preview: 'A small favor, if nights are calmer.',
+    body: `Hi {first_name},\n\nI hope nights are feeling calmer, and that you're getting a little more rest too.\n\nIf Reset to Rest has helped, would you share a few words in a Google review? It helps other exhausted parents find gentle support. No pressure at all if now isn't the time.\n\nAnd if a friend could use help, my referral program gives you both $100 off your next service, or the same in your currency.\n\nGeorgia`,
+    cta: 'Leave a Google review' },
   { day: 'Purchase + 16 days', subject: 'When a plan isn’t enough', preview: 'Some children need a plan built around them.',
     body: `Hi {first_name},\n\nIf you've followed Reset to Rest for 7–10 nights and you're still seeing wake-ups every 45 minutes or so, split nights, early rising before 5:30am or crying that escalates, your child may need more personalized support. That isn't a reflection on you. Some children, because of temperament, timing, a developmental factor or a family situation, need a plan built specifically around them.\n\nThat's what my 1:1 packages are for. ${WAITLIST_LINE}\n\nIf you'd like my eyes on things sooner, a 60-minute troubleshooting call (from $99, shown in your currency on the site) is the quickest way to get them. Or, if you're not sure what you need, book a free 15-minute sleep assessment call.\n\nGeorgia`,
     cta: 'Join the waiting list',
@@ -89,11 +90,11 @@ export const calm: Email[] = [
     buttons: [['We’re starting tonight', `${CHECK}?n=0&s=on-track&started=1`], ['Open step 3: Prepare', 'access:prep']],
     rule: 'Click → tag cn-started and start the “nights” timer (emails 3–6). No click by day 7 → start the timer anyway.' },
   { day: 'Night 4 (started + 4 days)', subject: 'Night 4 checkpoint: how’s it going?', preview: 'Night 3 is often the hardest. Here’s what to look for.',
-    body: `Hi {first_name},\n\nIf night 3 felt harder, you're not alone. Children commonly test whether a new pattern is "real" around now, and the families who see the biggest change are the ones who hold steady.\n\nGrab your tracker and look for any one of these:\n• Lay-down is a little calmer\n• Falling asleep takes less time than night 1\n• At least one wake-up was shorter or quieter\n\nAny progress, no matter how small, is a win.\n\nThen tap the answer that fits best. This check-in is automated, so you'll go straight to the next step for your answer, and I won't see it. Replies to this email do come straight to me.\n\nChoose “I'd like someone to guide me” whenever you'd like help: if you're unsure how to apply the program, your child's circumstances feel more complex, things aren't moving as you hoped, or you'd simply prefer someone beside you.\n\n${CN_FOOTER}\n\nGeorgia`,
+    body: `Hi {first_name},\n\nIf night 3 felt harder, you're not alone. Children commonly test whether a new pattern is "real" around now, and the families who see the biggest change are the ones who hold steady.\n\nGrab your tracker and look for any one of these:\n• Lay-down is a little calmer\n• Falling asleep takes less time than night 1\n• At least one wake-up was shorter or quieter\n\nAny progress, no matter how small, is a win.\n\nThen tap the answer that fits best, and you'll go straight to the next step for your answer.\n\nChoose “I'd like someone to guide me” whenever you'd like help: if you're unsure how to apply the program, your child's circumstances feel more complex, things aren't moving as you hoped, or you'd simply prefer someone beside you.\n\n${CN_FOOTER}\n\nGeorgia`,
     cta: 'Open step 6: Review', buttons: checkIn(4),
     rule: '“Little change” or “I’d like someone to guide me” → add to the Personalized support list, start Sequence 4 (keep in this sequence). “Stuck” → tag cn-adjust.' },
   { day: 'Night 7 (started + 7 days)', subject: 'Night 7: is the skill landing?', preview: 'Your halfway checkpoint.',
-    body: `Hi {first_name},\n\nOne week in. This is the most useful checkpoint of all.\n\nLook at your tracker:\n• Most bedtimes, do they fall asleep with your starting point rather than the old support?\n• Are wake-ups fewer, or shorter?\n• Do you feel clearer about what to do at 2am?\n\nIf you've followed the plan every time (3am included) and very little has changed, please hear this: it isn't you. It's information that your child may need a plan built around them.\n\nTap the answer that fits best. It's automated and takes you straight to your next step; if you'd like me to read how it's going, just reply.\n\n${CN_FOOTER}\n\nGeorgia`,
+    body: `Hi {first_name},\n\nOne week in. This is the most useful checkpoint of all.\n\nLook at your tracker:\n• Most bedtimes, do they fall asleep with your starting point rather than the old support?\n• Are wake-ups fewer, or shorter?\n• Do you feel clearer about what to do at 2am?\n\nIf you've followed the plan every time (3am included) and very little has changed, please hear this: it isn't you. It's information that your child may need a plan built around them.\n\nTap the answer that fits best. It takes you straight to your next step.\n\n${CN_FOOTER}\n\nGeorgia`,
     cta: 'Open step 6: Review', buttons: checkIn(7),
     rule: '“Little change” or “I’d like someone to guide me” → add to the Personalized support list, exit, start Sequence 4. “Stuck” when already tagged cn-adjust → also start Sequence 4. No click at all → send the nudge email below.' },
   { day: 'Night 7 + 1 day · only if no check-in click', subject: 'Quick one: how are nights?', preview: 'A gentle nudge, and two minutes with your tracker.',
@@ -101,12 +102,12 @@ export const calm: Email[] = [
     cta: 'Open step 6: Review', buttons: checkIn(7),
     rule: 'Same tags as the night 7 buttons. Georgia can still add a parent to the Personalized support list by hand if they reply describing a support signal.' },
   { day: 'Night 14 (started + 14 days)', subject: 'Night 14: where have you landed?', preview: 'Your final checkpoint, and what comes next.',
-    body: `Hi {first_name},\n\nTwo weeks! Whatever your tracker says, you've given your child something valuable: two weeks of calm, predictable, loving responses.\n\nCheck in with your final checkpoint:\n• Falling asleep on their own most nights?\n• Wake-ups resettling with a brief response, or not happening?\n• Mornings starting at 6am or later?\n\nTap the one that fits. It's automated and takes you straight to your next step; if you'd like me to read how it's going, just reply.\n\n${CN_FOOTER}\n\nGeorgia`,
+    body: `Hi {first_name},\n\nTwo weeks! Whatever your tracker says, you've given your child something valuable: two weeks of calm, predictable, loving responses.\n\nCheck in with your final checkpoint:\n• Falling asleep on their own most nights?\n• Wake-ups resettling with a brief response, or not happening?\n• Mornings starting at 6am or later?\n\nTap the one that fits. It takes you straight to your next step.\n\n${CN_FOOTER}\n\nGeorgia`,
     cta: 'Open “Keeping it going”', buttons: checkIn(14, ['Open “Keeping it going”', 'access:next']),
     rule: '“Little change”, “I’d like someone to guide me” or a second “stuck” → add to the Personalized support list, start Sequence 4. “Moving” → tag cn-success.' },
   { day: 'Night 21 · tag cn-success only', subject: 'Would you share a sentence?', preview: 'It helps other tired parents find gentle support.',
-    body: `Hi {first_name},\n\nI'm so glad nights are calmer. You've got this, and it shows!\n\nIf you have a moment, would you reply with a sentence or two about your experience? With your permission, I'd love to share it (first name and child's age only) so other exhausted parents can find gentle support. No pressure at all if now isn't the time.\n\nAnd if a friend could use help, send them to thyme4sleep.com.\n\nSetbacks will come: a cold, a new tooth, a vacation. When they do, steady things with the free Gentle Sleep Reset, then pick your starting point back up.\n\nGeorgia`,
-    cta: 'Reply with a review',
+    body: `Hi {first_name},\n\nI'm so glad nights are calmer. You've got this, and it shows!\n\nIf you have a moment, would you share a few words about your experience in a Google review? It helps other exhausted parents find gentle support. No pressure at all if now isn't the time.\n\nAnd if a friend could use help, send them to thyme4sleep.com.\n\nSetbacks will come: a cold, a new tooth, a vacation. When they do, steady things with the free Gentle Sleep Reset, then pick your starting point back up.\n\nGeorgia`,
+    cta: 'Leave a Google review',
     rule: 'Only for families who clicked “Things are moving” at night 14 (tag cn-success).' },
 ];
 
@@ -119,7 +120,7 @@ export const support: Email[] = [
     cta: 'Join the waiting list', buttons: [['Join the waiting list', WAITLIST_URL], ['Book a free assessment call', FREE_CALL_URL]] },
   { day: 'Personalized support list + 5 days', subject: 'One last note from me', preview: 'No pressure. Just this.',
     body: `Hi {first_name},\n\nYou've already done the hardest part: noticing what your little one needs and looking for the right support. That says so much about you as a parent, and I'm confident calmer nights are ahead for your family.\n\nWhatever you decide, keep the morning anchor and the same calm response to wake-ups. They're the foundation of everything.\n\nIf you'd like me in your corner, you know where I am.\n\nGeorgia`,
-    cta: 'Reply to Georgia' },
+    cta: 'Book a free assessment call' },
 ];
 
 export const SEQUENCES: [string, string, string, Email[]][] = [
@@ -140,8 +141,7 @@ export const CTA_LINKS: Record<string, string> = {
   'Open my plan': 'access:reset',
   'Open my guide': 'access:reset',
   'See if Calm Nights fits — from $97': `${SITE}/assets/calm-nights`,
-  'Reply to Georgia': 'mailto:georgia@thyme4sleep.com',
-  'Reply with a review': 'mailto:georgia@thyme4sleep.com?subject=My%20Calm%20Nights%20review',
+  'Leave a Google review': GOOGLE_REVIEW_URL,
   'See 1:1 packages': `${SITE}/pricing?from=email`,
   'Join the waiting list': WAITLIST_URL,
   'Book a free assessment call': FREE_CALL_URL,
